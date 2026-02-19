@@ -1,0 +1,22 @@
+# Task: Fast crop using FFmpeg (near-lossless)
+# Usage: python main.py task tasks/example_crop_fast.yaml
+#
+# Much faster than frame-by-frame Python processing.
+# Uses CRF 18 (visually lossless) by default.
+
+name: crop_fast
+description: Fast crop video using FFmpeg
+
+input: ./input.mp4
+output: ./output/cropped.mp4
+
+pipeline:
+  - operation: crop-fast
+    params:
+      x: 100
+      y: 50
+      width: 640
+      height: 480
+      crf: 18           # 0=lossless, 18=visually lossless, 23=default
+      preset: medium    # ultrafast, fast, medium, slow, veryslow
+

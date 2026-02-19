@@ -1,0 +1,20 @@
+# Task: Split video then re-encode
+# Usage: python main.py task tasks/example_split_merge.yaml
+
+name: split_segment
+description: Extract a segment from video
+
+input: ./input.mp4
+output: ./output/segment.mp4
+
+pipeline:
+  - operation: split
+    params:
+      start_time: "00:30"
+      end_time: "01:30"
+
+  - operation: encode
+    params:
+      codec: h264
+      crf: 23
+

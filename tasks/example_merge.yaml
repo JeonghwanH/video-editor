@@ -1,0 +1,27 @@
+# Task: Merge multiple videos (with re-encoding)
+# Usage: python main.py task tasks/example_merge.yaml
+#
+# NOTE: This ALWAYS re-encodes. For lossless concatenation, use:
+#   - example_concat_lossless.yaml (same codec/resolution)
+#   - CLI: python main.py concat clip1.mp4 clip2.mp4 -o merged.mp4
+
+name: merge_clips
+description: Merge multiple video clips into one (re-encodes)
+
+# For merge, use 'inputs' (list) instead of 'input'
+inputs:
+  - ./clips/clip1.mp4
+  - ./clips/clip2.mp4
+  - ./clips/clip3.mp4
+
+output: ./output/merged.mp4
+
+pipeline:
+  - operation: merge
+    params:
+      resize_to_first: true
+
+  - operation: encode
+    params:
+      codec: h264
+      crf: 18  # Use CRF for quality (not bitrate)

@@ -1,0 +1,24 @@
+# Task: Concatenate videos with re-encoding
+# Usage: python main.py task tasks/example_concat_reencode.yaml
+#
+# Use this when videos have different codecs, resolutions, or frame rates
+# Re-encoding is slower but handles mismatched videos
+
+name: concat_reencode
+description: Concatenate video clips with re-encoding (for different formats)
+
+inputs:
+  - ./clips/clip1.mp4
+  - ./clips/clip2.mov
+  - ./clips/clip3.avi
+
+output: ./output/concatenated_reencoded.mp4
+
+pipeline:
+  - operation: concat-reencode
+    params:
+      output_path: ./output/concatenated_reencoded.mp4
+      codec: libx264
+      crf: 18  # High quality (visually lossless)
+      preset: medium
+

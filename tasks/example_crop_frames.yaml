@@ -1,0 +1,28 @@
+# Task: Crop video and extract frames
+# Usage: python main.py task tasks/example_crop_frames.yaml
+
+name: crop_and_extract
+description: Crop a region from video and extract frames
+
+input: ./input.mp4
+output_dir: ./output
+
+settings:
+  preset: default  # default, high_quality, fast, web
+  frame_format: png  # png, jpg
+  frame_quality: 95
+
+pipeline:
+  - operation: crop
+    params:
+      x: 0
+      y: 0
+      width: 640
+      height: 480
+
+  - operation: extract-frames
+    params:
+      step: 1
+      save_to_disk: true
+      output_dir: ./output/frames
+

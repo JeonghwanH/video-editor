@@ -1,0 +1,22 @@
+# Task: Concatenate videos without re-encoding (lossless)
+# Usage: python main.py task tasks/example_concat_lossless.yaml
+#
+# Requirements: All videos must have the same codec, resolution, and frame rate
+# This is MUCH faster than merge and preserves original quality exactly
+
+name: concat_lossless
+description: Concatenate video clips without re-encoding (lossless)
+
+# For concat, use 'inputs' (list) for multiple files
+inputs:
+  - ./clips/clip1.mp4
+  - ./clips/clip2.mp4
+  - ./clips/clip3.mp4
+
+output: ./output/concatenated.mp4
+
+pipeline:
+  - operation: concat
+    params:
+      output_path: ./output/concatenated.mp4
+

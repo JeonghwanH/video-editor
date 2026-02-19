@@ -1,0 +1,26 @@
+# Task: Crop and extract frames in one pass (fast)
+# Usage: python main.py task tasks/example_crop_frames_fast.yaml
+#
+# Most efficient way to get cropped frames - single FFmpeg pass.
+# No intermediate video file needed.
+
+name: crop_frames_fast
+description: Crop video region and extract frames directly
+
+input: ./input.mp4
+output_dir: ./output/frames
+
+pipeline:
+  - operation: crop-frames
+    params:
+      x: 100
+      y: 50
+      width: 640
+      height: 480
+      output_dir: ./output/frames
+      output_pattern: "frame_%06d.png"
+      step: 1           # Extract every Nth frame (1 = all frames)
+      # Optional time range:
+      # start_time: "00:30"
+      # end_time: "01:30"
+

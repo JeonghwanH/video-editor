@@ -1,0 +1,21 @@
+# Task: Convert frames back to video
+# Usage: python main.py task tasks/example_frames_to_video.yaml
+
+name: frames_to_video
+description: Convert image sequence to video
+
+# For frames-to-video, input is a directory
+input_dir: ./frames
+output: ./output/from_frames.mp4
+
+pipeline:
+  - operation: frames-to-video
+    params:
+      fps: 30.0
+      pattern: "*.png"
+
+  - operation: encode
+    params:
+      codec: h264
+      crf: 20
+

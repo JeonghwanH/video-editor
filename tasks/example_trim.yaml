@@ -1,0 +1,19 @@
+# Task: Trim video without re-encoding (lossless)
+# Usage: python main.py task tasks/example_trim.yaml
+#
+# This is MUCH faster than split and preserves original quality exactly
+
+name: trim_lossless
+description: Trim a segment from video without re-encoding
+
+input: ./input.mp4
+output: ./output/trimmed.mp4
+
+pipeline:
+  - operation: trim
+    params:
+      start_time: "00:30"    # Start at 30 seconds
+      end_time: "01:30"      # End at 1 minute 30 seconds
+      # Or use duration instead of end_time:
+      # duration: "60"       # Extract 60 seconds
+

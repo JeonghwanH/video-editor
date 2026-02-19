@@ -1,0 +1,17 @@
+# Task: Split video into equal parts without re-encoding (lossless)
+# Usage: python main.py task tasks/example_split_parts.yaml
+#
+# Splits video into N equal parts, each saved as a separate file
+
+name: split_parts_lossless
+description: Split video into 4 equal parts without re-encoding
+
+input: ./input.mp4
+
+pipeline:
+  - operation: split-parts
+    params:
+      num_parts: 4
+      output_dir: ./output/parts
+      output_pattern: "part_{:02d}.mp4"
+

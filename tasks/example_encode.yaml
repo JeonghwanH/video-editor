@@ -1,0 +1,19 @@
+# Task: Re-encode video with h264
+# Usage: python main.py task tasks/example_encode.yaml
+
+name: encode_h264
+description: Re-encode video with h264 codec and custom bitrate
+
+input: ./input.mp4
+output: ./output/encoded.mp4
+
+settings:
+  preset: high_quality
+
+pipeline:
+  - operation: encode
+    params:
+      codec: h264
+      bitrate: 5M
+      preset: medium
+
